@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Making Tax Digital - DigitaX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <style>
+        :root {
+            --primary-green: #22C55E;
+            --secondary-green: #16A34A;
+            --dark-green: #15803D;
+            --light-green: #86EFAC;
+            --accent-green: #4ADE80;
+            --soft-green: #DCFCE7;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Mobile Sidebar Styles */
+        .mobile-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        .mobile-sidebar.open {
+            transform: translateX(0);
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 998;
+            backdrop-filter: blur(2px);
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sidebar-nav-item {
+            color: white;
+            padding: 16px 24px;
+            display: block;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            font-weight: 500;
+        }
+
+        .sidebar-nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: white;
+            transform: translateX(8px);
+        }
+
+        /* Custom animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 200, 83, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 200, 83, 0); }
+        }
+
+        @keyframes slideInFromLeft {
+            0% { transform: translateX(-100%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInFromRight {
+            0% { transform: translateX(100%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes rotateIn {
+            0% { transform: rotate(-180deg) scale(0); opacity: 0; }
+            100% { transform: rotate(0deg) scale(1); opacity: 1; }
+        }
+
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-pulse-green { animation: pulse-green 2s infinite; }
+        .animate-slide-left { animation: slideInFromLeft 0.8s ease-out; }
+        .animate-slide-right { animation: slideInFromRight 0.8s ease-out; }
+        .animate-scale-in { animation: scaleIn 0.6s ease-out; }
+        .animate-rotate-in { animation: rotateIn 0.8s ease-out; }
+
+        /* Gradient backgrounds */
+        .bg-gradient-green {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+        }
+
+        .bg-gradient-green-dark {
+            background: linear-gradient(135deg, var(--dark-green) 0%, var(--primary-green) 100%);
+        }
+
+        .bg-gradient-green-light {
+            background: linear-gradient(135deg, var(--secondary-green) 0%, var(--light-green) 100%);
+        }
+
+        /* Particle background */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #00C853 0%, #00E676 50%, #69F0AE 100%);
+        }
+
+        /* Glowing effects */
+        .glow-green {
+            box-shadow: 0 0 20px rgba(0, 200, 83, 0.5);
+        }
+
+        .glow-green-strong {
+            box-shadow: 0 0 30px rgba(0, 200, 83, 0.8);
+        }
+
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 200, 83, 0.3);
+        }
+
+        /* Text effects */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Interactive elements */
+        .interactive-hover {
+            transition: all 0.3s ease;
+        }
+
+        .interactive-hover:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        /* Typewriter effect */
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid var(--primary-green);
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--primary-green); }
+        }
+
+        /* 3D Card effect */
+        .card-3d {
+            perspective: 1000px;
+        }
+
+        .card-3d-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card-3d:hover .card-3d-inner {
+            transform: rotateY(10deg) rotateX(5deg);
+        }
+
+        /* Neon glow effect */
+        .neon-text {
+            text-shadow: 
+                0 0 5px var(--primary-green),
+                0 0 10px var(--primary-green),
+                0 0 15px var(--primary-green),
+                0 0 20px var(--primary-green);
+        }
+
+        /* Morphing button */
+        .morph-button {
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .morph-button:hover {
+            border-radius: 10px;
+            transform: scale(1.05);
+        }
+
+        /* Ripple effect */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .ripple:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Feature icons animation */
+        .feature-icon {
+            transition: all 0.3s ease;
+        }
+
+        .feature-icon:hover {
+            transform: rotateY(360deg);
+        }
+
+        /* Progress bar animation */
+        .progress-bar {
+            width: 0%;
+            transition: width 2s ease-in-out;
+        }
+
+        .progress-bar.animate {
+            width: 100%;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-green);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--dark-green);
+        }
+
+        /* Prevent body scroll when sidebar is open */
+        body.sidebar-open {
+            overflow: hidden;
+        }
+
+        /* Header animation */
+        .header-slide-in {
+            animation: slideInFromTop 0.8s ease-out;
+        }
+
+        @keyframes slideInFromTop {
+            0% { transform: translateY(-100%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Job Selection Popup Styles */
+        .job-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .job-popup.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .job-popup-content {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            transform: scale(0.8) translateY(50px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .job-popup.show .job-popup-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .job-popup.closing .job-popup-content {
+            transform: scale(0.9) translateY(-30px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .job-option {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 2px solid transparent;
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .job-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .job-option:hover::before {
+            left: 100%;
+        }
+
+        .job-option:hover {
+            border-color: var(--primary-green);
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 200, 83, 0.2);
+        }
+
+        .job-option.selected {
+            border-color: var(--primary-green);
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .job-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .close-popup {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #64748b;
+        }
+
+        .close-popup:hover {
+            background: #e2e8f0;
+            color: #475569;
+            transform: rotate(90deg);
+        }
+
+        .popup-bounce-in {
+            animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3) rotate(15deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05) rotate(-5deg);
+            }
+            70% {
+                transform: scale(0.9) rotate(2deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .popup-fade-out {
+            animation: fadeOut 0.3s ease-in-out forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: scale(0.95) translateY(-20px);
+            }
+        }
+
+        /* Floating particles animation for popup */
+        .popup-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--primary-green);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float-particle 3s infinite ease-in-out;
+        }
+
+        @keyframes float-particle {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-20px) translateX(10px);
+                opacity: 0.3;
+            }
+        }
+
+        /* Enhanced Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            /* Hero section mobile optimization */
+            .hero-section {
+                padding: 60px 16px 40px;
+                min-height: 100vh;
+            }
+
+            .hero-title {
+                font-size: 2rem !important;
+                line-height: 1.1;
+                margin-bottom: 1rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem !important;
+                margin-bottom: 2rem;
+                line-height: 1.5;
+            }
+
+            /* Section titles mobile */
+            .text-5xl {
+                font-size: 2rem !important;
+                line-height: 1.2;
+            }
+
+            .text-4xl {
+                font-size: 1.75rem !important;
+            }
+
+            .text-3xl {
+                font-size: 1.5rem !important;
+            }
+
+            .text-2xl {
+                font-size: 1.25rem !important;
+            }
+
+            .text-xl {
+                font-size: 1rem !important;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+                gap: 0.75rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .download-btn {
+                width: 100%;
+                max-width: 280px;
+                margin: 0 auto;
+            }
+
+            /* Dashboard cards mobile */
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .dashboard-card {
+                padding: 1rem;
+            }
+
+            .dashboard-card h3 {
+                font-size: 1.25rem !important;
+            }
+
+            .dashboard-card h4 {
+                font-size: 1rem !important;
+            }
+
+            .dashboard-card h5 {
+                font-size: 0.875rem !important;
+            }
+
+            /* Features grid mobile */
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .feature-card h3 {
+                font-size: 1.125rem !important;
+            }
+
+            .feature-card p {
+                font-size: 0.875rem !important;
+            }
+
+            /* Pricing cards mobile */
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .pricing-card {
+                max-width: 100%;
+                margin: 0;
+                padding: 1.5rem 1rem;
+            }
+
+            .pricing-card h3 {
+                font-size: 1.25rem !important;
+            }
+
+            .pricing-card .text-5xl {
+                font-size: 2rem !important;
+            }
+
+            /* Mobile padding adjustments */
+            .py-24 {
+                padding-top: 3rem !important;
+                padding-bottom: 3rem !important;
+            }
+
+            .py-16 {
+                padding-top: 2rem !important;
+                padding-bottom: 2rem !important;
+            }
+
+            .px-6 {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+
+            /* Job popup mobile styles */
+            .job-popup-content {
+                padding: 1.5rem;
+                margin: 1rem;
+                border-radius: 20px;
+                max-height: 85vh;
+                overflow-y: auto;
+            }
+
+            .job-option {
+                min-height: 80px;
+                padding: 0.75rem 1rem;
+                font-size: 0.875rem;
+            }
+
+            .job-icon {
+                font-size: 1.5rem;
+                margin-bottom: 0.25rem;
+            }
+
+            .grid.grid-cols-2.md\\:grid-cols-3 {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+
+            h3.text-3xl {
+                font-size: 1.75rem;
+                line-height: 1.2;
+            }
+
+            .text-lg {
+                font-size: 1rem;
+            }
+
+            /* Navigation mobile */
+            .mobile-nav-btn {
+                padding: 12px;
+                border-radius: 8px;
+            }
+
+            /* Video section mobile */
+            .video-container {
+                aspect-ratio: 16/9;
+                border-radius: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* Extra small mobile devices */
+            .hero-section {
+                padding: 40px 12px 30px;
+            }
+
+            .hero-title {
+                font-size: 1.75rem !important;
+                line-height: 1.1;
+            }
+
+            .hero-subtitle {
+                font-size: 0.875rem !important;
+                margin-bottom: 1.5rem;
+            }
+
+            .download-btn {
+                max-width: 100%;
+                font-size: 0.8rem;
+                padding: 10px 14px;
+            }
+
+            /* Ultra small font sizes */
+            .text-5xl {
+                font-size: 1.5rem !important;
+                line-height: 1.2;
+            }
+
+            .text-4xl {
+                font-size: 1.5rem !important;
+            }
+
+            .text-3xl {
+                font-size: 1.25rem !important;
+            }
+
+            .text-2xl {
+                font-size: 1.125rem !important;
+            }
+
+            .text-xl {
+                font-size: 0.875rem !important;
+            }
+
+            .text-lg {
+                font-size: 0.875rem !important;
+            }
+
+            /* Extra padding reduction */
+            .py-24 {
+                padding-top: 2rem !important;
+                padding-bottom: 2rem !important;
+            }
+
+            .py-16 {
+                padding-top: 1.5rem !important;
+                padding-bottom: 1.5rem !important;
+            }
+
+            .px-6 {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+            }
+
+            /* Job popup extra small mobile */
+            .job-popup-content {
+                padding: 1.25rem;
+                margin: 0.75rem;
+            }
+
+            .job-option {
+                min-height: 70px;
+                padding: 0.5rem 0.75rem;
+            }
+
+            .job-icon {
+                font-size: 1.25rem;
+            }
+
+            .font-semibold {
+                font-size: 0.8rem;
+            }
+
+            .text-sm {
+                font-size: 0.7rem;
+            }
+
+            /* Dashboard mobile optimization */
+            .dashboard-card {
+                padding: 1rem;
+            }
+
+            .dashboard-card h3 {
+                font-size: 1.25rem;
+            }
+
+            /* Features mobile optimization */
+            .feature-card {
+                padding: 1.5rem;
+            }
+
+            .feature-icon {
+                width: 48px;
+                height: 48px;
+            }
+
+            /* Pricing mobile optimization */
+            .pricing-card {
+                padding: 1.5rem;
+            }
+
+            /* Footer mobile */
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+        }
+
+        /* Very small mobile devices */
+        @media (max-width: 375px) {
+            .hero-title {
+                font-size: 1.5rem !important;
+            }
+
+            .hero-subtitle {
+                font-size: 0.8rem !important;
+            }
+
+            .text-5xl {
+                font-size: 1.25rem !important;
+            }
+
+            .text-4xl {
+                font-size: 1.25rem !important;
+            }
+
+            .text-3xl {
+                font-size: 1.125rem !important;
+            }
+
+            .text-2xl {
+                font-size: 1rem !important;
+            }
+
+            .pricing-card {
+                padding: 1rem 0.75rem;
+            }
+
+            .dashboard-card {
+                padding: 0.75rem;
+            }
+
+            .feature-card {
+                padding: 1rem;
+            }
+        }
+
+        /* Landscape mobile optimization */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .hero-section {
+                min-height: auto;
+                padding: 30px 16px;
+            }
+
+            .hero-title {
+                font-size: 1.75rem !important;
+                margin-bottom: 0.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.875rem !important;
+                margin-bottom: 1rem;
+            }
+
+            .download-buttons {
+                flex-direction: row;
+                justify-content: center;
+                gap: 0.75rem;
+            }
+
+            .download-btn {
+                width: auto;
+                max-width: 180px;
+                font-size: 0.75rem;
+                padding: 8px 12px;
+            }
+
+            .py-24 {
+                padding-top: 2rem !important;
+                padding-bottom: 2rem !important;
+            }
+        }
+
+        /* Consultation Modal Styles */
+        .consultation-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease-in-out;
+            padding: 1rem;
+        }
+
+        .consultation-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .consultation-modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .consultation-modal.show .consultation-modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .close-consultation {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #f3f4f6;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #6b7280;
+            z-index: 10;
+        }
+
+        .close-consultation:hover {
+            background: #e5e7eb;
+            color: #374151;
+            transform: scale(1.1);
+        }
+
+        .consultation-modal input[type="text"],
+        .consultation-modal input[type="email"],
+        .consultation-modal input[type="tel"],
+        .consultation-modal select,
+        .consultation-modal textarea {
+            transition: all 0.3s ease;
+        }
+
+        .consultation-modal input:focus,
+        .consultation-modal select:focus,
+        .consultation-modal textarea:focus {
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Mobile consultation modal */
+        @media (max-width: 768px) {
+            .consultation-modal {
+                padding: 0.5rem;
+            }
+
+            .consultation-modal-content {
+                padding: 1.5rem;
+                border-radius: 16px;
+                max-height: 95vh;
+            }
+
+            .consultation-modal h3 {
+                font-size: 1.5rem !important;
+            }
+
+            .consultation-modal .text-lg {
+                font-size: 1rem !important;
+            }
+
+            .consultation-modal input,
+            .consultation-modal select,
+            .consultation-modal textarea {
+                padding: 0.75rem 1rem !important;
+                font-size: 1rem;
+            }
+
+            .consultation-modal button {
+                padding: 0.875rem 1rem !important;
+                font-size: 1rem !important;
+            }
+
+            .consultation-modal .grid-cols-1.md\\:grid-cols-2 {
+                grid-template-columns: 1fr !important;
+            }
+
+            .consultation-modal .flex-col.sm\\:flex-row {
+                flex-direction: column !important;
+            }
+        }
+
+        /* Header mobile optimization */
+        @media (max-width: 768px) {
+            .mobile-nav-btn {
+                padding: 8px;
+                font-size: 0.875rem;
+            }
+
+            .logo-text {
+                font-size: 1.25rem !important;
+            }
+
+            .logo-subtext {
+                font-size: 0.75rem !important;
+            }
+
+            /* Mobile button improvements */
+            button {
+                font-size: 0.875rem !important;
+                padding: 0.75rem 1rem !important;
+            }
+
+            .morph-button {
+                font-size: 0.8rem !important;
+                padding: 0.625rem 1rem !important;
+            }
+
+            /* Mobile specific section improvements */
+            .max-w-7xl, .max-w-6xl, .max-w-5xl {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+
+            /* Mobile line height improvements */
+            h1, h2, h3, h4, h5, h6 {
+                line-height: 1.2 !important;
+            }
+
+            p {
+                line-height: 1.4 !important;
+            }
+
+            /* Mobile margin improvements */
+            .mb-16 {
+                margin-bottom: 2rem !important;
+            }
+
+            .mb-12 {
+                margin-bottom: 1.5rem !important;
+            }
+
+            .mb-8 {
+                margin-bottom: 1rem !important;
+            }
+
+            .mb-6 {
+                margin-bottom: 0.75rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Job Selection Popup -->
+    <div id="job-popup" class="job-popup">
+        <div class="job-popup-content">
+            <!-- Floating particles -->
+            <div class="popup-particles">
+                <div class="particle" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+                <div class="particle" style="top: 60%; left: 80%; animation-delay: 1s;"></div>
+                <div class="particle" style="top: 30%; left: 70%; animation-delay: 2s;"></div>
+                <div class="particle" style="top: 80%; left: 20%; animation-delay: 1.5s;"></div>
+            </div>
+            
+            <!-- Close button -->
+            <button class="close-popup" id="close-job-popup">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <!-- Popup content -->
+            <div class="text-center">
+                <div class="mb-6">
+                    <div class="w-16 h-16 bg-gradient-green rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse-green">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2V6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-3">What's Your Profession?</h3>
+                    <p class="text-gray-600 text-lg">Help us personalize your tax management experience</p>
+                </div>
+
+                <!-- Job options grid -->
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                    <div class="job-option" data-job="driver">
+                        <span class="job-icon">🚗</span>
+                        <div class="font-semibold text-gray-800">Driver</div>
+                        <div class="text-sm text-gray-600">Taxi, Delivery, Uber</div>
+                    </div>
+
+                    <div class="job-option" data-job="cooker">
+                        <span class="job-icon">👨‍🍳</span>
+                        <div class="font-semibold text-gray-800">Chef/Cooker</div>
+                        <div class="text-sm text-gray-600">Private Chef, Catering</div>
+                    </div>
+
+                    <div class="job-option" data-job="freelancer">
+                        <span class="job-icon">💻</span>
+                        <div class="font-semibold text-gray-800">Freelancer</div>
+                        <div class="text-sm text-gray-600">Web dev, Design, Writing</div>
+                    </div>
+
+                    <div class="job-option" data-job="cleaner">
+                        <span class="job-icon">🧹</span>
+                        <div class="font-semibold text-gray-800">Cleaner</div>
+                        <div class="text-sm text-gray-600">House, Office Cleaning</div>
+                    </div>
+
+                    <div class="job-option" data-job="contractor">
+                        <span class="job-icon">🔧</span>
+                        <div class="font-semibold text-gray-800">Contractor</div>
+                        <div class="text-sm text-gray-600">Construction, Plumbing</div>
+                    </div>
+
+                    <div class="job-option" data-job="beautician">
+                        <span class="job-icon">💄</span>
+                        <div class="font-semibold text-gray-800">Beautician</div>
+                        <div class="text-sm text-gray-600">Hair, Nails, Makeup</div>
+                    </div>
+
+                    <div class="job-option" data-job="tutor">
+                        <span class="job-icon">👩‍🏫</span>
+                        <div class="font-semibold text-gray-800">Tutor</div>
+                        <div class="text-sm text-gray-600">Private Lessons</div>
+                    </div>
+
+                    <div class="job-option" data-job="photographer">
+                        <span class="job-icon">📸</span>
+                        <div class="font-semibold text-gray-800">Photographer</div>
+                        <div class="text-sm text-gray-600">Events, Portraits</div>
+                    </div>
+
+                    <div class="job-option" data-job="gardener">
+                        <span class="job-icon">🌱</span>
+                        <div class="font-semibold text-gray-800">Gardener</div>
+                        <div class="text-sm text-gray-600">Landscaping, Maintenance</div>
+                    </div>
+
+                    <div class="job-option" data-job="consultant">
+                        <span class="job-icon">👔</span>
+                        <div class="font-semibold text-gray-800">Consultant</div>
+                        <div class="text-sm text-gray-600">Business, IT, Marketing</div>
+                    </div>
+
+                    <div class="job-option" data-job="therapist">
+                        <span class="job-icon">🧘‍♀️</span>
+                        <div class="font-semibold text-gray-800">Therapist</div>
+                        <div class="text-sm text-gray-600">Massage, Wellness</div>
+                    </div>
+
+                    <div class="job-option" data-job="other">
+                        <span class="job-icon">🌟</span>
+                        <div class="font-semibold text-gray-800">Other</div>
+                        <div class="text-sm text-gray-600">Tell us more</div>
+                    </div>
+                </div>
+
+                <!-- Action buttons -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="continue-with-selection" class="flex-1 bg-gradient-green text-white py-3 px-6 rounded-full font-semibold transition-all duration-300 hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        Continue with Selection
+                    </button>
+                    <button id="skip-job-selection" class="flex-1 border border-gray-300 text-gray-700 py-3 px-6 rounded-full font-semibold transition-all duration-300 hover:bg-gray-50">
+                        Skip for Now
+                    </button>
+                </div>
+
+                <div class="mt-4 text-xs text-gray-500">
+                    We use this to show you relevant tax tips and features
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Mobile Sidebar -->
+    <div id="mobile-sidebar" class="mobile-sidebar">
+        <div class="p-6">
+            <!-- Sidebar Header -->
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-bold text-lg">DigitaX</h3>
+                        <p class="text-white/70 text-xs">Making Tax Digital</p>
+                    </div>
+                </div>
+                <button id="close-sidebar" class="text-white p-2 hover:bg-white/10 rounded-lg transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Sidebar Navigation -->
+            <nav class="space-y-2">
+                <a href="#home" class="sidebar-nav-item" data-section="home">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                        <span>Home</span>
+                    </div>
+                </a>
+                <a href="#category" class="sidebar-nav-item" data-section="category">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        <span>Dashboard</span>
+                    </div>
+                </a>
+                <a href="#features" class="sidebar-nav-item" data-section="features">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                        </svg>
+                        <span>Features</span>
+                    </div>
+                </a>
+                <a href="#video" class="sidebar-nav-item" data-section="video">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h8m-9 5a7 7 0 1114 0H5z"></path>
+                        </svg>
+                        <span>Video</span>
+                    </div>
+                </a>
+                <a href="#prices" class="sidebar-nav-item" data-section="prices">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                        </svg>
+                        <span>Prices</span>
+                    </div>
+                </a>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="mt-8 pt-8 border-t border-white/20">
+                <button class="w-full bg-white/20 hover:bg-white/30 text-white py-3 px-4 rounded-lg font-semibold transition-colors">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Consultation Form Modal -->
+    <div id="consultation-modal" class="consultation-modal">
+        <div class="consultation-modal-content">
+            <!-- Close button -->
+            <button class="close-consultation" id="close-consultation">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            
+            <!-- Form header -->
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-gradient-green rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-3xl font-bold text-gray-800 mb-3">Free Tax Consultation</h3>
+                <p class="text-gray-600 text-lg">Get personalized advice from our tax experts</p>
+            </div>
+            
+            <!-- Consultation form -->
+            <form id="consultation-form" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                        <input type="text" id="firstName" name="firstName" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+                    </div>
+                    <div>
+                        <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                        <input type="text" id="lastName" name="lastName" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+                    </div>
+                </div>
+                
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                    <input type="email" id="email" name="email" required 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+                </div>
+                
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+                </div>
+                
+                <div>
+                    <label for="businessType" class="block text-sm font-medium text-gray-700 mb-2">Business Type *</label>
+                    <select id="businessType" name="businessType" required 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+                        <option value="">Select your business type</option>
+                        <option value="freelancer">Freelancer</option>
+                        <option value="contractor">Contractor</option>
+                        <option value="consultant">Consultant</option>
+                        <option value="driver">Driver (Taxi/Delivery)</option>
+                        <option value="cooker">Chef/Catering</option>
+                        <option value="cleaner">Cleaning Service</option>
+                        <option value="beautician">Beauty/Hair</option>
+                        <option value="tutor">Tutor/Educator</option>
+                        <option value="photographer">Photographer</option>
+                        <option value="gardener">Gardener/Landscaper</option>
+                        <option value="therapist">Therapist/Wellness</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label for="annualIncome" class="block text-sm font-medium text-gray-700 mb-2">Annual Income Range</label>
+                    <select id="annualIncome" name="annualIncome" 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+                        <option value="">Select income range</option>
+                        <option value="under-10k">Under £10,000</option>
+                        <option value="10k-25k">£10,000 - £25,000</option>
+                        <option value="25k-50k">£25,000 - £50,000</option>
+                        <option value="50k-100k">£50,000 - £100,000</option>
+                        <option value="over-100k">Over £100,000</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label for="consultationTopic" class="block text-sm font-medium text-gray-700 mb-2">What would you like to discuss? *</label>
+                    <textarea id="consultationTopic" name="consultationTopic" rows="4" required 
+                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300" 
+                              placeholder="Tell us about your tax questions or challenges..."></textarea>
+                </div>
+                
+                <div>
+                    <label for="preferredTime" class="block text-sm font-medium text-gray-700 mb-2">Preferred Consultation Time</label>
+                    <select id="preferredTime" name="preferredTime" 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+                        <option value="">Select preferred time</option>
+                        <option value="morning">Morning (9AM - 12PM)</option>
+                        <option value="afternoon">Afternoon (12PM - 5PM)</option>
+                        <option value="evening">Evening (5PM - 8PM)</option>
+                        <option value="flexible">I'm flexible</option>
+                    </select>
+                </div>
+                
+                <div class="flex items-center">
+                    <input type="checkbox" id="newsletter" name="newsletter" 
+                           class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded">
+                    <label for="newsletter" class="ml-2 block text-sm text-gray-700">
+                        Subscribe to our newsletter for tax tips and updates
+                    </label>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button type="submit" id="submit-consultation" 
+                            class="flex-1 bg-gradient-green text-white py-4 px-6 rounded-lg font-semibold text-lg transition-all duration-300 hover:shadow-lg flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                        </svg>
+                        Book Free Consultation
+                    </button>
+                    <button type="button" id="cancel-consultation" 
+                            class="flex-1 border border-gray-300 text-gray-700 py-4 px-6 rounded-lg font-semibold text-lg transition-all duration-300 hover:bg-gray-50">
+                        Cancel
+                    </button>
+                </div>
+                
+                <div class="text-center">
+                    <p class="text-xs text-gray-500">
+                        We'll contact you within 24 hours to schedule your free consultation
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-md shadow-lg z-50 header-slide-in">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3 animate-scale-in">
+                <div class="w-12 h-12 bg-gradient-green rounded-full flex items-center justify-center animate-rotate-in glow-green">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="logo-text text-2xl font-bold text-gradient">DigitaX</h1>
+                    <p class="logo-subtext text-xs text-gray-500">Making Tax Digital</p>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-700 hover:text-green-600 font-medium transition-all duration-300 interactive-hover">Home</a>
+                <a href="#category" class="text-gray-700 hover:text-green-600 font-medium transition-all duration-300 interactive-hover">Dashboard</a>
+                <a href="#features" class="text-gray-700 hover:text-green-600 font-medium transition-all duration-300 interactive-hover">Features</a>
+                <a href="#video" class="text-gray-700 hover:text-green-600 font-medium transition-all duration-300 interactive-hover">Video</a>
+                <a href="#prices" class="text-gray-700 hover:text-green-600 font-medium transition-all duration-300 interactive-hover">Pricing</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <button class="hidden md:block bg-gradient-green text-white px-6 py-3 rounded-full font-semibold morph-button animate-pulse-green ripple">
+                Get Started
+            </button>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-green">
+        <div id="particles-js"></div>
+        
+        <div class="relative z-10 text-center text-white max-w-5xl mx-auto px-6">
+            <h1 class="hero-title text-6xl md:text-8xl font-black mb-6 animate-scale-in neon-text">
+                Tax Management for
+                <span class="block typewriter">Self-Employed</span>
+            </h1>
+            
+            <p class="hero-subtitle text-xl md:text-2xl mb-8 font-light animate-slide-left" data-aos="fade-up" data-aos-delay="500">
+                Track income, expenses, and manage your taxes effortlessly with our digital platform
+            </p>
+            
+            <!-- App Download Buttons -->
+            <div class="download-buttons flex flex-col sm:flex-row gap-4 justify-center mb-8 animate-slide-right" data-aos="fade-up" data-aos-delay="700">
+                <a href="https://apps.apple.com/ie/app/digitax/id6578443763" target="_blank" class="download-btn bg-black text-white px-8 py-4 rounded-2xl font-bold text-lg morph-button glow-green-strong interactive-hover ripple flex items-center gap-3">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                    </svg>
+                    <div class="text-left">
+                        <div class="text-xs opacity-80">Download on the</div>
+                        <div class="text-sm font-bold">App Store</div>
+                    </div>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.digitax.app" target="_blank" class="download-btn bg-black text-white px-8 py-4 rounded-2xl font-bold text-lg morph-button glow-green-strong interactive-hover ripple flex items-center gap-3">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
+                    </svg>
+                    <div class="text-left">
+                        <div class="text-xs opacity-80">Get it on</div>
+                        <div class="text-sm font-bold">Google Play</div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="flex justify-center animate-slide-right" data-aos="fade-up" data-aos-delay="900">
+                <button id="consultation-btn" class="bg-white text-green-600 px-10 py-4 rounded-full font-bold text-lg morph-button interactive-hover ripple flex items-center gap-3 shadow-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                    </svg>
+                    Free Consultation
+                </button>
+            </div>
+            
+            <!-- Floating elements -->
+            <div class="absolute top-20 left-10 w-20 h-20 bg-white/20 rounded-full animate-float" style="animation-delay: 0s;"></div>
+            <div class="absolute top-40 right-20 w-16 h-16 bg-white/20 rounded-full animate-float" style="animation-delay: 1s;"></div>
+            <div class="absolute bottom-40 left-20 w-12 h-12 bg-white/20 rounded-full animate-float" style="animation-delay: 2s;"></div>
+        </div>
+    </section>
+
+    <!-- Dashboard Demo Section -->
+    <section id="category" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-5xl font-bold text-gray-800 mb-6">
+                    Complete Tax <span class="text-gradient">Dashboard</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Everything a self-employed professional needs to manage taxes effortlessly
+                </p>
+            </div>
+
+            <!-- App-like Dashboard Cards -->
+            <div class="dashboard-grid grid lg:grid-cols-2 gap-8 mb-16">
+                <!-- Main Dashboard Card -->
+                <div class="dashboard-card bg-white rounded-3xl p-8 shadow-xl card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="flex items-center space-x-3">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23e5e7eb'/%3E%3Ctext x='20' y='26' text-anchor='middle' font-family='Arial' font-size='16' fill='%23374151'%3E👤%3C/text%3E%3C/svg%3E" alt="User" class="w-12 h-12 rounded-full">
+                            <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Assistant</div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <div class="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-semibold">Month</div>
+                            <div class="bg-gray-200 text-gray-600 px-4 py-2 rounded-full text-sm">Year</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl border border-gray-100 p-6 mb-6">
+                        <h4 class="text-gray-600 mb-2">Total Tax in January</h4>
+                        <div class="text-4xl font-black text-gray-900 mb-4">£ 2,376.90</div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-gray-600">Credits</span>
+                                <div class="font-bold text-xl">£ 1,500.90</div>
+                            </div>
+                            <button class="bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                Tax Stats
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-50 rounded-2xl p-6">
+                            <h5 class="text-gray-600 mb-2">Total Income</h5>
+                            <div class="text-2xl font-bold text-gray-900 mb-4">£ 38,576.90</div>
+                            <button class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-2">
+                                <span>+</span> New Income
+                            </button>
+                        </div>
+                        <div class="bg-gray-50 rounded-2xl p-6">
+                            <h5 class="text-gray-600 mb-2">Total Expense</h5>
+                            <div class="text-2xl font-bold text-gray-900 mb-4">£ 38,576.90</div>
+                            <button class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-2">
+                                <span>+</span> New Expense
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Income Stats Card -->
+                <div class="dashboard-card bg-white rounded-3xl p-8 shadow-xl card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900">Income Stats</h3>
+                        <div class="flex space-x-2">
+                            <div class="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-semibold">Month</div>
+                            <div class="bg-gray-200 text-gray-600 px-4 py-2 rounded-full text-sm">Year</div>
+                        </div>
+                    </div>
+
+                    <!-- Pie Chart Representation -->
+                    <div class="relative w-48 h-48 mx-auto mb-6">
+                        <svg viewBox="0 0 42 42" class="w-full h-full">
+                            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#e5e7eb" stroke-width="3"/>
+                            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#8b5cf6" stroke-width="3" 
+                                stroke-dasharray="40 60" stroke-dashoffset="25" transform="rotate(-90 21 21)"/>
+                            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#06b6d4" stroke-width="3" 
+                                stroke-dasharray="10 90" stroke-dashoffset="-15" transform="rotate(-90 21 21)"/>
+                            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#10b981" stroke-width="3" 
+                                stroke-dasharray="5 95" stroke-dashoffset="-25" transform="rotate(-90 21 21)"/>
+                            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#f59e0b" stroke-width="3" 
+                                stroke-dasharray="15 85" stroke-dashoffset="-30" transform="rotate(-90 21 21)"/>
+                            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#ef4444" stroke-width="3" 
+                                stroke-dasharray="20 80" stroke-dashoffset="-45" transform="rotate(-90 21 21)"/>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-xs text-gray-500">Total Income</div>
+                                <div class="font-bold">£38,576.90</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-3 h-3 bg-purple-500 rounded-full"></div>
+                                <span class="text-sm text-gray-700">Rent Revenue</span>
+                            </div>
+                            <span class="font-semibold">£1,948.53</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-3 h-3 bg-cyan-500 rounded-full"></div>
+                                <span class="text-sm text-gray-700">Bisl bibendum</span>
+                            </div>
+                            <span class="font-semibold">£48.43</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-3 h-3 bg-emerald-500 rounded-full"></div>
+                                <span class="text-sm text-gray-700">Porta dapibus</span>
+                            </div>
+                            <span class="font-semibold">£12.14</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Grid -->
+            <div class="grid md:grid-cols-4 gap-6">
+                <!-- Income Tracking -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 mb-2">Income Tracking</h3>
+                    <p class="text-gray-600 text-sm">Track all income sources with automatic categorization</p>
+                </div>
+
+                <!-- Expense Management -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 mb-2">Expense Management</h3>
+                    <p class="text-gray-600 text-sm">Organize and categorize business expenses efficiently</p>
+                </div>
+
+                <!-- Tax Calculator -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 mb-2">Tax Calculator</h3>
+                    <p class="text-gray-600 text-sm">Real-time tax calculations and estimates</p>
+                </div>
+
+                <!-- Reports -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 mb-2">Detailed Reports</h3>
+                    <p class="text-gray-600 text-sm">Generate comprehensive financial reports</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-5xl font-bold text-gray-800 mb-6">
+                    Why Self-Employed <span class="text-gradient">Choose DigitaX</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Built specifically for freelancers, contractors, and small business owners
+                </p>
+            </div>
+
+            <div class="features-grid grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Automatic Expense Tracking -->
+                <div class="feature-card text-center bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-2xl card-hover" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="feature-icon w-20 h-20 bg-gradient-green rounded-3xl flex items-center justify-center mb-6 mx-auto animate-pulse-green">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Auto Expense Tracking</h3>
+                    <p class="text-gray-600">Automatically categorize and track business expenses with receipt scanning</p>
+                </div>
+
+                <!-- Real-time Tax Calculation -->
+                <div class="text-center bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl card-hover" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="feature-icon w-20 h-20 bg-gradient-green-dark rounded-3xl flex items-center justify-center mb-6 mx-auto animate-pulse-green">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Real-time Tax Calculation</h3>
+                    <p class="text-gray-600">Know exactly how much tax you owe with live calculations</p>
+                </div>
+
+                <!-- Multiple Income Sources -->
+                <div class="text-center bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl card-hover" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="feature-icon w-20 h-20 bg-gradient-green-light rounded-3xl flex items-center justify-center mb-6 mx-auto animate-pulse-green">
+                        <svg class="w-10 h-10 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Multiple Income Streams</h3>
+                    <p class="text-gray-600">Track income from various clients and projects in one place</p>
+                </div>
+
+                <!-- Quarterly Payments -->
+                <div class="text-center bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-2xl card-hover" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="feature-icon w-20 h-20 bg-gradient-green rounded-3xl flex items-center justify-center mb-6 mx-auto animate-pulse-green">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Quarterly Reminders</h3>
+                    <p class="text-gray-600">Never miss a quarterly payment deadline with smart notifications</p>
+                </div>
+
+                <!-- Professional Reports -->
+                <div class="text-center bg-gradient-to-br from-cyan-50 to-cyan-100 p-8 rounded-2xl card-hover" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="feature-icon w-20 h-20 bg-gradient-green-dark rounded-3xl flex items-center justify-center mb-6 mx-auto animate-pulse-green">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Professional Reports</h3>
+                    <p class="text-gray-600">Generate detailed financial reports for accountants and tax filing</p>
+                </div>
+
+                <!-- Mobile App -->
+                <div class="text-center bg-gradient-to-br from-pink-50 to-pink-100 p-8 rounded-2xl card-hover" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="feature-icon w-20 h-20 bg-gradient-green-light rounded-3xl flex items-center justify-center mb-6 mx-auto animate-pulse-green">
+                        <svg class="w-10 h-10 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Mobile App</h3>
+                    <p class="text-gray-600">Manage your taxes on-the-go with our powerful mobile app</p>
+                </div>
+            </div>
+
+            <!-- Action items section -->
+            <div class="mt-16 bg-gradient-to-r from-green-500 to-green-600 rounded-3xl p-8 text-white text-center" data-aos="fade-up">
+                <h3 class="text-3xl font-bold mb-4">Ready to Simplify Your Tax Management?</h3>
+                <p class="text-xl mb-6 opacity-90">Join thousands of self-employed professionals who trust DigitaX</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="https://apps.apple.com/ie/app/digitax/id6578443763" target="_blank" class="bg-white text-green-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors">
+                        Download iOS App
+                    </a>
+                    <a href="https://play.google.com/store/apps/details?id=com.digitax.app" target="_blank" class="bg-white text-green-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors">
+                        Download Android App
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section id="video" class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <div class="mb-16" data-aos="fade-up">
+                <h2 class="text-5xl font-bold text-gray-800 mb-6">
+                    See It In <span class="text-gradient">Action</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Watch how DigitaX transforms the tax filing experience
+                </p>
+            </div>
+
+            <div class="relative" data-aos="zoom-in">
+                <div class="video-container aspect-video bg-gradient-green rounded-3xl overflow-hidden shadow-2xl glow-green-strong interactive-hover">
+                    <div class="flex items-center justify-center h-full">
+                        <button class="w-24 h-24 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center animate-pulse-green ripple">
+                            <svg class="w-12 h-12 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Decorative elements -->
+                <div class="absolute -top-6 -left-6 w-12 h-12 bg-green-200 rounded-full animate-float"></div>
+                <div class="absolute -bottom-6 -right-6 w-16 h-16 bg-green-300 rounded-full animate-float" style="animation-delay: 1s;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prices Section -->
+    <section id="prices" class="py-24 bg-gradient-to-br from-green-50 to-blue-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-5xl font-bold text-gray-800 mb-6">
+                    Pricing for <span class="text-gradient">Self-Employed</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Transparent pricing designed for freelancers and small business owners
+                </p>
+            </div>
+
+            <div class="pricing-grid grid md:grid-cols-3 gap-8">
+                <!-- Starter Plan -->
+                <div class="card-3d" data-aos="fade-up" data-aos-delay="100">
+                    <div class="pricing-card card-3d-inner bg-white rounded-3xl p-8 shadow-xl card-hover">
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Starter</h3>
+                            <div class="text-5xl font-black text-gradient mb-2">£15</div>
+                            <p class="text-gray-600">Per month</p>
+                            <p class="text-sm text-gray-500 mt-2">Perfect for new freelancers</p>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-700">Up to 50 transactions/month</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-700">Basic expense tracking</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-700">Mobile app access</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-700">Email support</span>
+                            </li>
+                        </ul>
+                        
+                        <button class="w-full bg-gradient-green text-white py-4 rounded-full font-bold text-lg morph-button ripple">
+                            Start Free Trial
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Professional Plan -->
+                <div class="card-3d relative" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-gradient-green text-white px-6 py-2 rounded-full text-sm font-bold animate-pulse-green">MOST POPULAR</span>
+                    </div>
+                    <div class="card-3d-inner bg-gradient-green text-white rounded-3xl p-8 shadow-2xl card-hover transform scale-105">
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-bold mb-4">Professional</h3>
+                            <div class="text-5xl font-black mb-2">£29</div>
+                            <p class="text-green-100">Per month</p>
+                            <p class="text-sm text-green-200 mt-2">For established freelancers</p>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-200 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Unlimited transactions</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-200 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Advanced expense categorization</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-200 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Receipt scanning & OCR</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-200 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Quarterly tax estimates</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-200 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Priority support</span>
+                            </li>
+                        </ul>
+                        
+                        <button class="w-full bg-white text-green-600 py-4 rounded-full font-bold text-lg morph-button ripple">
+                            Start Free Trial
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Business Plan -->
+                <div class="card-3d" data-aos="fade-up" data-aos-delay="300">
+                    <div class="pricing-card card-3d-inner bg-white rounded-3xl p-8 shadow-xl card-hover">
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Business</h3>
+                            <div class="text-5xl font-black text-gradient mb-2">£49</div>
+                            <p class="text-gray-600">Per month</p>
+                            <p class="text-sm text-gray-500 mt-2">For growing businesses</p>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-700">Everything in Professional</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-700">Multi-client management</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-700">Custom reporting</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-700">Accountant collaboration</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-700">Phone support</span>
+                            </li>
+                        </ul>
+                        
+                        <button class="w-full bg-gradient-green-dark text-white py-4 rounded-full font-bold text-lg morph-button ripple">
+                            Start Free Trial
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Money back guarantee -->
+            <div class="text-center mt-12" data-aos="fade-up">
+                <div class="inline-flex items-center bg-white rounded-full px-6 py-3 shadow-lg">
+                    <svg class="w-6 h-6 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                    <span class="font-semibold text-gray-800">30-day free trial • No credit card required • Cancel anytime</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="footer-grid grid md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-2" data-aos="fade-up">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-green rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gradient">DigitaX</h3>
+                            <p class="text-gray-400 text-sm">Making Tax Digital</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-md">
+                        Revolutionizing tax management with cutting-edge digital solutions. Your trusted partner in financial excellence.
+                    </p>
+                    <div class="flex space-x-4">
+                        <button class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center interactive-hover">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </button>
+                        <button class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center interactive-hover">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </button>
+                        <button class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center interactive-hover">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-green-400 transition">Home</a></li>
+                        <li><a href="#category" class="text-gray-400 hover:text-green-400 transition">Dashboard</a></li>
+                        <li><a href="#features" class="text-gray-400 hover:text-green-400 transition">Features</a></li>
+                        <li><a href="#video" class="text-gray-400 hover:text-green-400 transition">Video</a></li>
+                        <li><a href="#prices" class="text-gray-400 hover:text-green-400 transition">Pricing</a></li>
+                    </ul>
+                </div>
+                
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <h4 class="text-lg font-semibold mb-6">Contact</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>support@digitax.com</li>
+                        <li>+1 (555) 123-4567</li>
+                        <li>123 Tax Street<br>Digital City, DC 12345</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400" data-aos="fade-up">
+                <p>&copy; 2024 DigitaX. All rights reserved. Making Tax Digital.</p>
+                <button onclick="resetUserPreferences()" class="mt-2 text-xs text-gray-600 hover:text-green-400 transition-colors">
+                    Reset Preferences (Developer)
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1 bg-gray-200 z-50">
+        <div id="scroll-progress" class="h-full bg-gradient-green transition-all duration-100"></div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button id="scroll-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-gradient-green text-white rounded-full shadow-lg flex items-center justify-center opacity-0 transition-all duration-300 animate-pulse-green z-40">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Job Selection Popup functionality
+        const jobPopup = document.getElementById('job-popup');
+        const closeJobPopupBtn = document.getElementById('close-job-popup');
+        const continueBtn = document.getElementById('continue-with-selection');
+        const skipBtn = document.getElementById('skip-job-selection');
+        const jobOptions = document.querySelectorAll('.job-option');
+        let selectedJob = null;
+
+        // Show popup when website loads for the first time
+        document.addEventListener('DOMContentLoaded', () => {
+            const hasSeenPopup = localStorage.getItem('digitaxPopupSeen');
+            
+            // Show popup if user hasn't seen it before
+            if (!hasSeenPopup) {
+                setTimeout(() => {
+                    showJobPopup();
+                }, 800); // Small delay for smooth loading experience
+            }
+        });
+
+        function showJobPopup() {
+            jobPopup.classList.add('show');
+            jobPopup.querySelector('.job-popup-content').classList.add('popup-bounce-in');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideJobPopup() {
+            jobPopup.classList.add('closing');
+            jobPopup.querySelector('.job-popup-content').classList.add('popup-fade-out');
+            
+            // Mark that user has seen the popup
+            localStorage.setItem('digitaxPopupSeen', 'true');
+            
+            setTimeout(() => {
+                jobPopup.classList.remove('show', 'closing');
+                jobPopup.querySelector('.job-popup-content').classList.remove('popup-bounce-in', 'popup-fade-out');
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+
+        // Job option selection
+        jobOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove previous selection
+                jobOptions.forEach(opt => opt.classList.remove('selected'));
+                
+                // Add selection to clicked option
+                option.classList.add('selected');
+                selectedJob = option.dataset.job;
+                
+                // Enable continue button
+                continueBtn.disabled = false;
+                
+                // Add a nice selection animation
+                option.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    option.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // Close popup event listeners
+        closeJobPopupBtn.addEventListener('click', hideJobPopup);
+        
+        skipBtn.addEventListener('click', () => {
+            // Store skip preference and hide popup
+            localStorage.setItem('userProfession', 'skipped');
+            hideJobPopup();
+        });
+
+        continueBtn.addEventListener('click', () => {
+            if (selectedJob) {
+                // Store selection in localStorage
+                localStorage.setItem('userProfession', selectedJob);
+                
+                // Show success animation
+                continueBtn.innerHTML = `
+                    <svg class="w-5 h-5 mr-2 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    Setting up...
+                `;
+                
+                setTimeout(() => {
+                    continueBtn.innerHTML = `
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Perfect!
+                    `;
+                    
+                    setTimeout(hideJobPopup, 800);
+                }, 1000);
+            }
+        });
+
+        // Close on overlay click
+        jobPopup.addEventListener('click', (e) => {
+            if (e.target === jobPopup) {
+                hideJobPopup();
+            }
+        });
+
+        // Close on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && jobPopup.classList.contains('show')) {
+                hideJobPopup();
+            }
+        });
+
+        // Reset user preferences function (for testing)
+        window.resetUserPreferences = function() {
+            localStorage.removeItem('userProfession');
+            localStorage.removeItem('digitaxPopupSeen');
+            alert('Preferences reset! Refresh the page to see the popup again.');
+        };
+
+        // Initialize Particles
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#ffffff" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: false },
+                size: { value: 3, random: true },
+                line_linked: { enable: true, distance: 150, color: "#ffffff", opacity: 0.4, width: 1 },
+                move: { enable: true, speed: 6, direction: "none", random: false, straight: false, out_mode: "out", bounce: false }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: true, mode: "push" }, resize: true },
+                modes: { grab: { distance: 400, line_linked: { opacity: 1 } }, bubble: { distance: 400, size: 40, duration: 2, opacity: 8, speed: 3 }, repulse: { distance: 200, duration: 0.4 }, push: { particles_nb: 4 }, remove: { particles_nb: 2 } }
+            },
+            retina_detect: true
+        });
+
+        // Sidebar functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileSidebar = document.getElementById('mobile-sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const closeSidebar = document.getElementById('close-sidebar');
+        const sidebarNavItems = document.querySelectorAll('.sidebar-nav-item');
+
+        function openSidebar() {
+            mobileSidebar.classList.add('open');
+            sidebarOverlay.classList.add('active');
+            document.body.classList.add('sidebar-open');
+        }
+
+        function closeSidebarFunc() {
+            mobileSidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+            document.body.classList.remove('sidebar-open');
+        }
+
+        // Event listeners for sidebar
+        mobileMenuBtn?.addEventListener('click', openSidebar);
+        closeSidebar?.addEventListener('click', closeSidebarFunc);
+        sidebarOverlay?.addEventListener('click', closeSidebarFunc);
+
+        // Close sidebar when clicking nav items
+        sidebarNavItems.forEach(item => {
+            item.addEventListener('click', () => {
+                setTimeout(closeSidebarFunc, 100);
+            });
+        });
+
+        // Escape key to close sidebar
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileSidebar.classList.contains('open')) {
+                closeSidebarFunc();
+            }
+        });
+
+        // Scroll progress
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.getElementById('scroll-progress');
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.offsetHeight - window.innerHeight;
+            const scrollPercent = scrollTop / docHeight;
+            scrollProgress.style.width = scrollPercent * 100 + '%';
+        });
+
+        // Scroll to top button
+        const scrollToTopBtn = document.getElementById('scroll-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.style.opacity = '1';
+                scrollToTopBtn.style.transform = 'scale(1)';
+            } else {
+                scrollToTopBtn.style.opacity = '0';
+                scrollToTopBtn.style.transform = 'scale(0.8)';
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Animate progress bars when in view
+        const progressBars = document.querySelectorAll('.progress-bar');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        });
+
+        progressBars.forEach(bar => observer.observe(bar));
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add ripple effect to buttons
+        document.querySelectorAll('.ripple').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple-effect');
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('#particles-js');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Auto-play animations on load
+        window.addEventListener('load', () => {
+            // Trigger typewriter effect
+            const typewriter = document.querySelector('.typewriter');
+            if (typewriter) {
+                typewriter.style.animation = 'typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite';
+            }
+        });
+    </script>
+
+    <style>
+        .ripple-effect {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</body>
+</html>
